@@ -116,7 +116,8 @@ nav() {
 
 # ---------- session name and switching ----------
 
-clean() { local n="${1//[.:]/_}"; printf '%s' "${n:-root}"; }   # "." and ":" break tmux targets
+# "." and ":" break tmux targets; "-" becomes "_" too, so names use one word separator.
+clean() { local n="${1//[.:-]/_}"; printf '%s' "${n:-root}"; }
 
 session_name() {
 	local dir="$1" name path
