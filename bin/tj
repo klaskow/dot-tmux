@@ -31,7 +31,7 @@ export TJ_STATE="$STATE"
 # Filesystem-wide search skips the kernel's virtual filesystems at the top level
 # (a leading "/" anchors the pattern to the search root) and, anywhere,
 # .git and node_modules.
-FD_SEARCH=(--type d --hidden
+FD_SEARCH=(--type d --hidden --no-ignore
 	--exclude /proc --exclude /sys --exclude /dev --exclude /run
 	--exclude .git --exclude node_modules)
 
@@ -83,7 +83,7 @@ list() {
 	case "$mode" in
 	browse)   # one directory's subdirectories; the first entry "./" is the directory itself
 		printf '%s\n' "$base" | format self
-		fd --max-depth 1 --type d --hidden --exclude .git . "$base" 2>/dev/null | sort | format name ;;
+		fd --max-depth 1 --type d --hidden --no-ignore --exclude .git . "$base" 2>/dev/null | sort | format name ;;
 	zoxide)   # directories ranked by how often and how recently you picked them
 		zoxide query --list 2>/dev/null | format path ;;
 	search)   # every directory on the system, shallow ones first
