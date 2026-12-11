@@ -5,6 +5,8 @@
 #   Enter on a directory opens a session named after it, or switches to it
 #   if it already exists.
 #
+#   tj <dir> skips the picker and opens <dir> directly, e.g. "tj ." for $PWD.
+#
 #   Keys in the picker, once it is open (C-a j in tmux, tj in a shell);
 #   press them directly, without the tmux prefix, e.g. C-a j C-z:
 #     Enter    open a session for the highlighted directory
@@ -151,6 +153,14 @@ _list) list; exit ;;
 _goto) shift; goto "$@"; exit ;;
 _nav)  nav "$2" "$3"; exit ;;
 esac
+
+# ---------- direct: tj <dir> skips the picker ----------
+
+if [ $# -gt 0 ]; then
+	dir="$(cd -- "$1" 2>/dev/null && pwd)" || { echo "tj: not a directory: $1" >&2; exit 1; }
+	open_session "$dir"
+	exit
+fi
 
 # ---------- main ----------
 
